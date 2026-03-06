@@ -1,0 +1,28 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:233
++ ... thon.exe) { .\.venv\Scripts\python.exe .\src\concurrency_errors.py -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+========================================================================
+  EXCEPTION  : ValueError: invalid literal for int() with base 10: 'not_an_int'
+  ORIGIN     : concurrency_errors.py:66
+  CONTEXT    : Caught exception (thread=caught-thread)
+  EXIT STATUS: 0
+  TIMESTAMP  : 2026-03-06T17:33:04.354662+00:00
+  HOST       : Rish
+  PID        : 8576
+  PYTHON     : 3.13.1
+------------------------------------------------------------------------
+  CALL CHAIN (most recent call last):
+
+  >>> [1] concurrency_errors.py:66 in worker()
+          _ = int("not_an_int")  # ValueError
+
+  FULL PATH  : C:\Users\rkoff\OneDrive - King's College London\Workspace\Projects\Photocert\Repositories\Demo_Project\exception_cases\src\concurrency_errors.py:66
+
+========================================================================
+Running concurrency_errors.py with --case 2
+[CASE 2] Thread exception was caught and reported by the thread itself.
+Completed without exception.
